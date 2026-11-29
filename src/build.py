@@ -103,15 +103,17 @@ home = hero("공부ON 스터디카페 · AI 활용 멘토링 실습 교안",
     section("오늘 만드는 것", "실제 업무 흐름 그대로 실습합니다")
     + cards([("☁️", "잃어버리지 않는 작업 환경", "USB 파일을 구글 드라이브로 분류·백업하고 Claude와 연결"),
              ("📣", "글 한 편 → 4개 채널", "블로그 원고를 당근·플레이스·인스타용으로 바꾸고, 크롬에서 <b>올리기 직전</b>까지 자동으로"),
+             ("🟢", "네이버 연결", "크롬이 막힌 네이버는 <b>검색 API + MCP</b>로 조사하고, 글은 클립보드로"),
              ("🎨", "미리캔버스 + Claude", "MCP로 연결해 카드뉴스 시안을 대화로 만들기"),
-             ("🧩", "반복 업무를 스킬로", "매번 어긋나던 지시를 <b>스킬 파일</b> 하나로 고정")], cols=4)
-    + section("전체 흐름") + flow([("0 준비", "설치 4가지"), ("1 백업", "드라이브"), ("2 크롬", "배포 자동화"),
+             ("🧩", "반복 업무를 스킬로", "매번 어긋나던 지시를 <b>스킬 파일</b> 하나로 고정")], cols=3)
+    + section("전체 흐름") + flow([("0 준비", "설치 4가지"), ("1 백업", "드라이브"), ("2 크롬", "배포 자동화"), ("N 네이버", "검색 API"),
                                 ("3 MCP", "미리캔버스"), ("4 스킬", "반복 고정"), ("5 활용", "수납·상담")])
     + section("탭 구성")
     + table(["탭", "내용", "결과물"], [
         ["0 준비", "PowerShell · Git · Python · Claude Code · 구글 드라이브 설치", "명령창에서 claude 실행"],
         ["1 드라이브 백업", "USB 파일 자동 분류 → 드라이브 복사 → 개수 대조", "공부ON_백업 폴더"],
         ["2 크롬 제어", "Claude in Chrome으로 채널 글쓰기 화면 입력까지", "검수 후 내가 발행"],
+        ["N 네이버 연결", "NAVER API HUB 키 발급 · 네이버 검색 MCP 등록 · 플레이스는 클립보드로", "네이버 검색·트렌드 조사표"],
         ["3 MCP 연결", "미리캔버스 커스텀 커넥터 추가 · 카드뉴스 시안", "미리캔버스 디자인 1개"],
         ["4 스킬 파일", "스킬 구조 · 만드는 법 2가지 · 등록 · 고치기", "공부ON 채널 변형 스킬"],
         ["5 업무 자동화", "결제 3종 → 수납 대조표 / 상담 녹음 → 상담 기록", "수납대조표 · 상담기록"],
@@ -267,13 +269,16 @@ p2 = wrap("".join([
     step("2-2", "로그인하고 첫 시험", "옆 창(사이드 패널)에서 Claude가 크롬을 움직이는지 확인합니다.",
          ["Claude 아이콘 클릭 → 오른쪽에 패널 열림", "지금 쓰는 Claude 계정으로 로그인", "아래 프롬프트를 패널에 붙여넣기 → 보내기",
           f"'이 사이트에서 작업해도 될까요?'가 뜨면 {ui('허용')}(Allow) 클릭"],
-         extra=P("2-2 크롬 첫 시험", "네이버에서 '공부ON 스터디카페'를 검색해서, 플레이스에 나온 영업시간과 리뷰 개수를 알려줘. 아무것도 클릭해서 바꾸지는 마."),
-         ok="Claude가 검색창에 직접 입력하고, 결과를 읽어 영업시간을 답하면 성공입니다. 화면이 저절로 움직이는 게 정상입니다.",
+         extra=P("2-2 크롬 첫 시험", "구글에서 '공부ON 스터디카페'를 검색해서, 검색 결과에 나온 주소와 영업시간을 알려줘. 아무것도 클릭해서 바꾸지는 마.")
+         + box("warn", "네이버로 시험하지 마세요", "지금 Claude in Chrome은 <b>naver.com 전체(검색·블로그·플레이스)를 막아 두었습니다</b>. "
+               "네이버 주소를 주면 'This site is not allowed due to safety restrictions'가 나옵니다. 대표님 PC 문제가 아닙니다. "
+               "네이버는 <b>N. 네이버 연결</b> 탭의 방법(검색 API)으로 씁니다."),
+         ok="Claude가 검색창에 직접 입력하고, 결과를 읽어 주소·영업시간을 답하면 성공입니다. 화면이 저절로 움직이는 게 정상입니다.",
          stuck="패널이 안 열리면 크롬을 완전히 닫았다 다시 여세요. 회사·학교 계정 크롬에서는 확장이 막혀 있을 수 있습니다.",
-         figure=fig("m2-02", "사이드 패널에서 요청 → 사이트 허용", chrome("네이버", "search.naver.com",
-             '<span class="minput">공부ON 스터디카페</span><div class="li"><span>📍 공부ON 스터디카페<br><small>영업시간 · 리뷰</small></span></div>',
-             overlay=sidebar("Claude", mk('<div class="msg">네이버에서 \'공부ON 스터디카페\'를 검색해서…</div>', 3, block=True)
-                             + '<div class="msg">search.naver.com 에서 작업해도 될까요?</div>' + mk('<button class="main">허용</button>', 4, block=True))))),
+         figure=fig("m2-02", "사이드 패널에서 요청 → 사이트 허용", chrome("Google", "www.google.com",
+             '<span class="minput">공부ON 스터디카페</span><div class="li"><span>📍 공부ON 스터디카페<br><small>주소 · 영업시간</small></span></div>',
+             overlay=sidebar("Claude", mk('<div class="msg">구글에서 \'공부ON 스터디카페\'를 검색해서…</div>', 3, block=True)
+                             + '<div class="msg">www.google.com 에서 작업해도 될까요?</div>' + mk('<button class="main">허용</button>', 4, block=True))))),
     step("2-3", "채널별 문구 만들기", "블로그 원고 하나로 당근·플레이스·인스타 문구를 한 번에 만듭니다.",
          [f"홈 탭에서 {ui('블로그 원고')} 내려받아 열기 → 전체 복사", "Claude 앱 새 대화에 아래 프롬프트 + 원고 붙여넣기",
           "결과를 <b>채널문구.md</b> 파일로 저장(또는 메모장에 붙여 두기)"],
@@ -309,15 +314,125 @@ p2 = wrap("".join([
              + f'<div class="lb">본문</div>' + mk(f'<div class="ta">{E(DAANGN_BODY)}</div>', 2, block=True)
              + '<div style="margin-top:8px;display:flex;gap:6px;justify-content:space-between">' + mk('<span class="mbtn">📷 사진</span>', 3)
              + mk('<span class="mbtn p" style="background:#ff6f0f;border-color:#ff6f0f">게시하기</span>', 4) + '</div>'))),
-    step("2-7", "플레이스·인스타에도 적용", "같은 방식으로 다른 채널도 '입력까지만' 맡깁니다.",
-         ["네이버 스마트플레이스에 로그인 → 아래 프롬프트로 소식 입력", "인스타그램은 Meta 비즈니스 수트(웹)에서 게시물 만들기 화면까지 맡기기", "각 채널 2-6처럼 검수 → 발행"],
-         extra=P("2-7 플레이스 소식 입력", "크롬에서 네이버 스마트플레이스의 내 업체 '소식' 새 글 작성 화면을 열어줘.\n"
-                 "채널문구.md 의 [네이버 플레이스 소식] 본문을 입력하고, 등록 버튼은 누르지 말고 멈춰줘.")
+    step("2-7", "인스타에도 적용 · 네이버는 따로", "인스타그램도 '입력까지만' 맡기고, 네이버 채널은 다른 방법으로 올립니다.",
+         ["크롬에서 Meta 비즈니스 수트(business.facebook.com)에 <b>내가 직접 로그인</b>", "아래 프롬프트로 게시물 만들기 화면에 캡션 입력", "2-6처럼 검수 → 사진 첨부 → 내가 게시",
+          "네이버 스마트플레이스·블로그는 크롬 제어가 막혀 있으므로 <b>N. 네이버 연결</b> 탭의 N-7(클립보드 붙여넣기)로 올리기"],
+         extra=P("2-7 인스타 캡션 입력", "크롬에서 Meta 비즈니스 수트의 새 게시물 만들기 화면을 열어줘. (로그인은 이미 되어 있어)\n"
+                 "채널문구.md 의 [인스타그램 캡션]을 그대로 입력하고, 게시 버튼은 누르지 말고 멈춰줘.")
          + box("info", "다음 단계: 정해진 요일에 자동으로", "입력까지 맡기는 흐름이 2~3주 안정적으로 돌아가면, 그다음에 '매주 월요일 오전 10시에 이번 주 원고로 입력해 두기' 같은 예약 실행을 붙입니다. "
                "처음부터 예약하면 화면이 바뀌었을 때 엉뚱한 글이 들어갈 수 있습니다."),
-         ok="두 채널 이상에서 '입력 → 검수 → 내가 발행'을 한 번씩 해 보면 완료입니다.",
+         ok="당근·인스타에서 '입력 → 검수 → 내가 발행'을 한 번씩 해 보면 완료입니다.",
          stuck="메뉴 위치는 사이트 업데이트로 자주 바뀝니다. 못 찾으면 작성 화면까지 내가 열고 '지금 화면에 입력해줘'로 바꾸세요.", one=True),
     box("ok", "여기까지 배운 것", "원고 → 채널 문구 → 입력은 Claude, 검수와 발행은 나. 채널마다 직접 접속해서 붙여넣던 시간이 확인 시간으로 줄어듭니다."),
+]), pc_note=PC)
+
+# ═════════════════════════════ N 네이버 연결 ═════════════════════════════
+NAVER_MCP_CMD = ("claude mcp add --scope user --env NCP_APIGW_API_KEY_ID=여기에_Client_ID --env NCP_APIGW_API_KEY=여기에_Client_Secret "
+                 "naver-search -- cmd /c npx -y @isnow890/naver-search-mcp\n")
+pn = wrap("".join([
+    section("N. 네이버 연결", "크롬 제어가 막힌 네이버를 '검색 API + MCP'로 · 약 40분"),
+    box("warn", "2회차에 네이버만 안 된 이유", "Claude in Chrome은 2026년 11월 현재 <b>naver.com 전체(검색·블로그·플레이스·스마트스토어)를 '안전 제한'으로 막고</b> 있습니다. "
+        "화면에 <code>This site is not allowed due to safety restrictions</code>가 나옵니다. 당근·다음·구글은 되는데 네이버만 안 되는 것이 정상 증상이고, "
+        "Anthropic에 오류로 보고되어 있지만 언제 풀릴지는 정해지지 않았습니다. 그래서 네이버는 <b>네이버가 직접 제공하는 개발자용 창구(API)</b>로 연결합니다."),
+    table(["하고 싶은 일", "방법", "탭"], [
+        ["네이버 검색 결과·블로그 글·카페 글·지역 업체 정보 읽기", "네이버 검색 API를 MCP로 Claude Code에 연결", "N-1 ~ N-6"],
+        ["검색어 트렌드(검색량 추이) 보기", "같은 연결의 데이터랩(검색어 트렌드)", "N-6"],
+        ["스마트플레이스 소식·블로그 글 올리기", "Claude가 문구 작성 → 클립보드 복사 → <b>내가 붙여넣기·발행</b>", "N-7"],
+        ["당근·인스타 올리기", "기존 방식(크롬 제어로 입력까지)", "2탭"],
+    ], raw=True),
+    flow([("① 네이버 클라우드", "가입"), ("② API HUB", "이용 신청·앱 등록"), ("③ 키 2개", "Client ID·Secret"), ("④ Claude Code", "MCP 등록"), ("⑤ 검색·트렌드", "대화로 사용")]),
+    step("N-1", "네이버 클라우드 플랫폼 가입", "네이버 API 키를 받는 곳(NAVER API HUB)은 네이버 클라우드 플랫폼 안에 있습니다.",
+         [f"크롬에서 <a href='https://www.ncloud.com' target='_blank' rel='noopener'>{ui('www.ncloud.com')}</a> 접속 → 오른쪽 위 {ui('회원가입')}",
+          "안내대로 가입(사업자 회원 또는 개인 회원)", f"가입 마지막에 {ui('결제수단')}(신용카드) 등록 — 카드 등록 없이는 가입이 끝나지 않을 수 있습니다",
+          f"오른쪽 위 {ui('콘솔')}(Console) 클릭"],
+         extra=box("info", "요금", "NAVER API HUB는 <b>현재 한시적으로 무료</b>이고, 유료로 바뀔 때는 미리 공지한다고 안내되어 있습니다. "
+                   "무료 기간에는 월 한도(네이버 검색 월 775,000건, 검색어 트렌드 월 50,000건)를 넘으면 호출만 멈추고 요금이 나가지 않습니다. "
+                   "카드 등록은 가입 절차일 뿐 바로 청구되지 않습니다. 걱정되면 N-3의 <b>한도 및 알림</b>을 켜 두세요."),
+         ok="네이버 클라우드 콘솔(Console) 화면이 열리면 성공입니다.",
+         stuck="예전에 쓰던 '네이버 개발자센터(developers.naver.com)'는 2026년 7월 31일부터 새 키 발급을 받지 않습니다. 새로 시작할 때는 반드시 NAVER API HUB로 하세요.", one=True),
+    step("N-2", "API HUB 이용 신청 → 애플리케이션 등록", "어떤 네이버 기능을 쓸지 고르고, 공부ON용 '앱'을 하나 만듭니다.",
+         [f"콘솔 오른쪽 위 {ui('리전 & 플랫폼')} → {ui('Korea')} 선택 → {ui('적용')}",
+          f"왼쪽 위 {ui('Menu')} → {ui('All Services')} → {ui('Application Services')} → {ui('NAVER API HUB')}",
+          f"{ui('Subscription')} → {ui('서비스 이용 신청')} → 아래 동의 체크 → {ui('확인')}",
+          f"{ui('Application')} → {ui('Application 등록')}",
+          f"API 선택에서 {ui('NAVER 검색')}의 {ui('블로그')}·{ui('지역')}·{ui('카페')}·{ui('웹문서')}·{ui('뉴스')}, {ui('Data Lab')}의 {ui('검색어 트렌드')} 체크 → {ui('다음')}",
+          f"Application 이름에 {ui('gongbuon-claude')} 입력(영문·숫자·- 만, 20자 이내) → {ui('완료')}"],
+         ok="Application 목록에 <b>gongbuon-claude</b>가 생기면 성공입니다.",
+         stuck="'이용 신청' 버튼이 안 눌리면 결제수단 등록이 끝났는지 확인하세요. 이름에 한글·띄어쓰기가 있으면 등록이 안 됩니다.",
+         figure=fig("mn-01", "API 선택 → 이름 입력 → 완료", app_window("NAVER API HUB — Application 등록",
+             '<b>API 선택</b><div class="li"><span>☑ NAVER 검색 · 블로그 / 지역 / 카페 / 웹문서 / 뉴스</span></div>'
+             + mk('<div class="li"><span>☑ Data Lab · 검색어 트렌드</span></div>', 5, block=True)
+             + '<div class="lb">Application 이름</div>' + mk('<span class="minput" style="color:#202124">gongbuon-claude</span>', 6, block=True)
+             + '<div style="text-align:right;margin-top:8px"><span class="mbtn">이전</span> <span class="mbtn p">완료</span></div>', icon_color="#03c75a"))),
+    step("N-3", "키 2개 확인 (인증 정보)", "Claude Code에 넣을 Client ID와 Client Secret을 확인합니다.",
+         [f"Application 목록에서 gongbuon-claude 줄의 {ui('인증 정보')} 클릭",
+          f"{ui('Client ID')}와 {ui('Client Secret')}을 각각 눌러 복사 → 메모장에 잠깐 붙여 두기",
+          f"(권장) 목록의 {ui('한도 및 알림')}에서 사용량 알림 받을 메일 설정"],
+         extra=box("no", "키는 비밀번호와 같습니다", "Client Secret을 Claude 대화창·카톡·블로그에 붙여넣지 마세요. 다음 단계에서 <b>PowerShell에 한 번만</b> 넣고, 메모장은 저장하지 말고 닫습니다. "
+                   "새어 나갔다고 생각되면 인증 정보 창의 <b>재발급</b>을 누르고 N-5를 다시 하면 됩니다."),
+         ok="메모장에 Client ID(짧은 영문·숫자)와 Client Secret(긴 영문·숫자) 두 줄이 있으면 성공입니다.",
+         figure=fig("mn-02", "인증 정보 → Client ID·Secret", app_window("Application Key",
+             '<div class="lb">Application 이름</div><span class="minput" style="color:#202124">gongbuon-claude</span>'
+             + '<div class="lb">Client ID (X-NCP-APIGW-API-KEY-ID)</div>' + mk('<span class="minput">●●●●●●●●●● 📋</span>', 2, block=True)
+             + '<div class="lb">Client Secret (X-NCP-APIGW-API-KEY)</div>' + mk('<span class="minput">●●●●●●●●●●●●●●●● 📋</span>', 2, block=True)
+             + '<div style="text-align:right;margin-top:8px"><span class="mbtn">재발급</span> <span class="mbtn p">확인</span></div>', icon_color="#03c75a"))),
+    step("N-4", "Node.js 설치", "네이버 연결 프로그램(MCP)을 실행하는 도구입니다. 한 번만 설치합니다.",
+         ["PowerShell 열기(Claude Code 밖)", "아래 명령 복사 → 붙여넣기 → Enter", "설치가 끝나면 PowerShell을 <b>닫았다가 다시</b> 열고 확인 명령 실행"],
+         extra=code_block("Node.js 설치", text="winget install --id OpenJS.NodeJS.LTS -e\n", cid="c-node")
+         + code_block("설치 확인", text="node -v\nnpx -v\n", cid="c-node-check"),
+         ok="<code>v22.…</code>처럼 버전 숫자가 두 줄 나오면 성공입니다.",
+         stuck="'node' 용어가 인식되지 않는다고 나오면 PowerShell을 완전히 닫고 새로 여세요. 그래도 안 되면 PC를 다시 시작합니다.", one=True),
+    step("N-5", "Claude Code에 네이버 MCP 등록", "키 2개를 넣어 네이버 검색 연결을 Claude Code에 추가합니다. 한 번 등록하면 어느 폴더에서 열어도 씁니다.",
+         [f"아래 명령의 {ui('전체 복사')} → <b>메모장</b>에 붙여넣기",
+          "<code>여기에_Client_ID</code>를 N-3의 Client ID로, <code>여기에_Client_Secret</code>을 Client Secret으로 바꾸기(앞뒤 띄어쓰기 없이)",
+          f"완성된 한 줄을 복사 → PowerShell에 붙여넣기 → {kbd('Enter')}", "확인 명령 실행 → 메모장은 저장하지 않고 닫기"],
+         extra=code_block("네이버 MCP 등록(키 2곳 바꾸기)", text=NAVER_MCP_CMD, cid="c-naver-mcp", wrap=True)
+         + code_block("등록 확인", text="claude mcp list\n", cid="c-naver-check")
+         + box("info", "명령 풀이", "<code>naver-search</code>는 연결 이름, <code>--scope user</code>는 '모든 폴더에서 쓰기', "
+               "<code>cmd /c npx -y @isnow890/naver-search-mcp</code>는 네이버 검색 MCP 프로그램(공개 무료)을 실행하라는 뜻입니다. 윈도우에서는 앞에 <code>cmd /c</code>가 꼭 있어야 합니다."),
+         ok="<code>claude mcp list</code> 결과에 <b>naver-search … ✓ Connected</b>가 보이면 성공입니다. 처음에는 프로그램을 내려받느라 10~30초 걸릴 수 있습니다.",
+         stuck="잘못 넣었으면 <code>claude mcp remove naver-search -s user</code>로 지우고 다시 등록하세요. 'Failed to connect'면 N-4의 node -v부터 확인합니다.",
+         figure=fig("mn-03", "등록 → 연결 확인", term([pr_mk("claude mcp add --scope user --env NCP_APIGW_API_KEY_ID=… naver-search -- cmd /c npx -y @isnow890/naver-search-mcp", 3),
+                                                  ("out", "Added stdio MCP server naver-search to user config"),
+                                                  pr_mk("claude mcp list", 4), ("dim", "Checking MCP server health…"),
+                                                  ("cm", "naver-search: cmd /c npx -y @isnow890/naver-search-mcp - ✓ Connected")]))),
+    step("N-6", "네이버 검색·트렌드 써 보기", "Claude Code에서 네이버 블로그·지역·검색어 트렌드를 대화로 조사합니다.",
+         [f"작업 폴더에서 Claude Code 열기 → {ui('/mcp')}로 naver-search가 connected인지 확인", "아래 프롬프트의 [동네 이름]을 바꿔 붙여넣기 → Enter",
+          f"'naver-search 도구를 써도 될까요?'가 나오면 {ui('1. Yes')}", "결과 표를 보고 블로그 주제 정하기 → 2-3 채널별 문구로 이어가기"],
+         extra=P("N-6 네이버 조사", "네이버 검색 MCP(naver-search)로 아래를 조사해서 표로 정리해줘.\n"
+                 "1) 지역 검색: '[동네 이름] 관리형 스터디카페' — 업체 이름 · 주소 · 분류 (공부ON 스터디카페가 있으면 표시)\n"
+                 "2) 블로그 검색: '관리형 스터디카페 시간표' 최신순 10개 — 제목 · 날짜 · 링크\n"
+                 "3) 데이터랩 검색어 트렌드: '스터디카페', '관리형 독서실', '기말고사 공부법' 최근 3개월 주별 추이\n"
+                 "4) 위 결과로 이번 주 블로그 주제 3개 제안\n\n"
+                 "검색 결과에 없는 내용은 지어내지 말고 '결과 없음'으로 써줘.")
+         + box("info", "API로 볼 수 있는 것 · 없는 것", "볼 수 있는 것: 블로그·카페·뉴스·웹문서 검색 결과(제목·요약·링크·날짜), 지역 업체 이름·주소·분류, 검색어 트렌드. "
+               "<b>볼 수 없는 것</b>: 플레이스의 영업시간·리뷰 수·내 업체 관리 화면, 블로그 본문 전체(요약만). 글쓰기·발행 기능도 공개 API에는 없습니다."),
+         ok="지역·블로그·트렌드 세 표와 주제 제안이 나오면 성공입니다. 트렌드는 실제 검색 수가 아니라 기간 중 가장 많은 때를 100으로 한 <b>상대 수치</b>입니다.",
+         stuck="'도구가 없습니다'가 나오면 Claude Code를 /exit 후 다시 실행하세요. 401·인증 오류면 키를 잘못 넣었거나 예전 개발자센터 키를 넣은 경우입니다 → N-5 다시.",
+         figure=fig("mn-04", "Claude Code에서 네이버 조사", term([("raw", mk('<span class="pr">&gt;</span> 네이버 검색 MCP(naver-search)로 아래를 조사해서…', 2)),
+                                                          ("cl", "● naver-search - search_local (MCP)"), ("cl", "● naver-search - search_blog (MCP)"),
+                                                          ("cl", "● naver-search - datalab_search (MCP)"),
+                                                          ("out", "  [지역] 업체 5곳 · [블로그] 10건 · [트렌드] 3개 키워드 주별 추이"),
+                                                          ("cm", "  이번 주 주제 제안: ① 기말 D-30 시간표 '빼기' …")], title="Claude Code"))),
+    step("N-7", "스마트플레이스·블로그에 올리기(클립보드)", "글쓰기는 API가 없으니, Claude가 문구를 클립보드에 넣고 내가 붙여넣어 발행합니다.",
+         ["크롬에서 네이버 스마트플레이스(또는 네이버 블로그)에 로그인 → 소식(글쓰기) 화면 열어 두기",
+          "채널문구.md가 있는 폴더의 Claude Code에 아래 프롬프트 → Enter", f"글쓰기 화면 본문 칸 클릭 → {kbd('Ctrl', 'V')}",
+          "2-6처럼 검수 → 사진 첨부 → 내가 등록"],
+         extra=P("N-7 네이버용 클립보드 복사", "채널문구.md 의 [네이버 플레이스 소식] 본문만 클립보드에 복사해줘. (PowerShell Set-Clipboard 사용)\n"
+                 "복사한 글자 수와 첫 줄을 알려주고, 원고와 날짜·시간·가격이 다른 곳이 있으면 먼저 말해줘."),
+         ok="Ctrl+V 한 번으로 본문이 들어가고, 검수 후 내가 등록하면 완료입니다. 블로그는 '제목 복사 → 붙여넣기', '본문 복사 → 붙여넣기'로 두 번 나눠 부탁하세요.",
+         stuck="한글이 깨져 붙으면 '클립보드에 UTF-8로 다시 복사해줘'라고 말하세요.", one=True),
+    step("N-8", "연결이 안 될 때", "자주 나오는 문제를 위에서부터 확인합니다.", ["아래 표의 위에서부터 하나씩 확인"],
+         extra=table(["증상", "원인", "해결"], [
+             ["크롬에서 'not allowed due to safety restrictions'", "Claude in Chrome의 네이버 차단(대표님 PC 문제 아님)", "크롬 제어 대신 이 탭의 방법 사용"],
+             ["'Failed to connect' / naver-search ✗", "Node.js 미설치, 창을 다시 안 엶, cmd /c 빠짐", "N-4 확인 → PowerShell 새로 열기 → N-5 명령 그대로 다시"],
+             ["401 / 인증 실패", "키 오타, 앞뒤 공백, 예전 개발자센터 키", "<code>claude mcp remove naver-search -s user</code> → API HUB 키로 N-5 다시"],
+             ["'API 권한 없음' / 특정 검색만 실패", "N-2에서 그 API를 체크하지 않음", "Application 수정 → 해당 API 추가"],
+             ["429 / 한도 초과", "짧은 시간에 너무 많이 호출, 월 한도 도달", "잠시 후 다시, 한도 및 알림에서 사용량 확인"],
+             ["Claude 대화창(웹·앱)에서는 안 보임", "이 연결은 내 PC의 Claude Code에 등록한 것", "네이버 조사는 Claude Code에서"],
+         ], raw=True), ok="표대로 확인해도 안 되면 <code>claude mcp list</code> 결과 화면을 캡처해서(키가 보이면 가리고) 멘토에게 보내 주세요.", one=True),
+    box("ok", "여기까지 배운 것", "크롬으로 못 들어가는 서비스도, 그 회사가 제공하는 <b>API 키 + MCP</b>로 Claude에 연결할 수 있습니다. "
+        "읽기·조사는 Claude가, 글 올리기와 발행은 내가 — 원칙은 다른 채널과 같습니다."),
 ]), pc_note=PC)
 
 # ═════════════════════════════ 3 MCP ═════════════════════════════
@@ -561,6 +676,7 @@ pap = wrap("".join([
         ["winget을 찾을 수 없습니다", "앱 설치 관리자 구버전", "Microsoft Store → 앱 설치 관리자 업데이트"],
         ["Do you want to proceed?", "명령 실행 허락 요청(정상)", "내용 읽고 1. Yes / 삭제 명령이면 3. No"],
         ["Extension not detected", "크롬 확장 꺼짐·연결 끊김", "chrome://extensions 에서 켜기 → /chrome → Reconnect extension"],
+        ["This site is not allowed due to safety restrictions", "Claude in Chrome의 네이버 차단", "N. 네이버 연결 탭의 방법(검색 API) 사용"],
         ["보안문자·로봇 확인", "사이트의 자동화 방지(정상)", "내가 직접 풀고 '계속해줘'"],
         ["커넥터 추가 실패", "주소 오타·팝업 차단", "주소 전체 복사로 다시 붙여넣기, 팝업 허용"],
         ["스킬 업로드 실패", "zip 구조·이름 불일치", "폴더째 압축, 폴더 이름 = name"],
@@ -585,16 +701,16 @@ pap = wrap("".join([
     table(["확인", "항목"], [
         ["☐", "녹음 전 동의를 받았다"], ["☐", "웹 대화창에 학생 실명+연락처 명단을 붙여넣지 않았다"],
         ["☐", "드라이브 상담·수납 폴더는 '링크가 있는 모든 사용자' 공유가 꺼져 있다"],
-        ["☐", "카드뉴스·홍보 글에 학생 실명·학교명이 없다"], ["☐", "크롬 자동화 중 비밀번호를 Claude에게 알려주지 않았다"],
+        ["☐", "카드뉴스·홍보 글에 학생 실명·학교명이 없다"], ["☐", "크롬 자동화 중 비밀번호를 Claude에게 알려주지 않았다"], ["☐", "네이버 API Client Secret을 대화창·메신저에 붙여넣지 않았다"],
     ]),
     shot_list_section(),
 ]))
 
-pages = [Page("home", "", "홈", home), Page("p0", "0", "준비", p0), Page("p1", "1", "드라이브 백업", p1), Page("p2", "2", "크롬 제어", p2),
+pages = [Page("home", "", "홈", home), Page("p0", "0", "준비", p0), Page("p1", "1", "드라이브 백업", p1), Page("p2", "2", "크롬 제어", p2), Page("pn", "N", "네이버 연결", pn),
          Page("p3", "3", "MCP 연결", p3), Page("p4", "4", "스킬 파일", p4), Page("p5", "5", "업무 자동화", p5),
          Page("ai", "AI", "AI 활용", pai), Page("ap", "+", "부록", pap)]
 build(OUT / "index.html", pages, title="공부ON × Claude 업무 자동화 실습 교안",
-      description="드라이브 백업, 크롬 채널 배포, 미리캔버스 MCP, 스킬 파일까지 화면 순서대로 따라 하는 실습 교안",
+      description="드라이브 백업, 크롬 채널 배포, 네이버 검색 API 연결, 미리캔버스 MCP, 스킬 파일까지 화면 순서대로 따라 하는 실습 교안",
       brand=("ON", "Claude 업무 자동화 실습", "공부ON 스터디카페 · AI 활용 멘토링"),
       site_url=SITE, og_image="og_image.jpg", extra_css=CSS)
 
